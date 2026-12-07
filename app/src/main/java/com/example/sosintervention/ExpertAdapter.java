@@ -22,48 +22,56 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
         super(context, 0, experts);
     }
 
+
+    // Classe interne bech nkhaznou fiha les éléments w ma n3awdouch nesta3mlou findViewById kol mara
+    private static class ViewHolder {
+        ImageView icone;
+        TextView nom, specialite, tarif, etat;
+        View pastille;
+    }
     @NonNull
     @Override
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
-        TextView etat = convertView.findViewById(R.id.tvEtat);
-        // y3awed yestaaml esaf kenmawjoud
+        ViewHolder h;
         if (convertView == null) {
             convertView = LayoutInflater.from(getContext())
                     .inflate(R.layout.item_expert, parent, false);
+            h = new ViewHolder();
+            h.icone = convertView.findViewById(R.id.imgIcone);
+            h.nom = convertView.findViewById(R.id.tvNom);
+            h.specialite = convertView.findViewById(R.id.tvSpecialite);
+            h.tarif = convertView.findViewById(R.id.tvTarif);
+            h.etat = convertView.findViewById(R.id.tvEtat);
+            h.pastille = convertView.findViewById(R.id.viewDispo);
+            convertView.setTag(h); // Nkhaznou les éléments fi kol ligne
+        } else {
+            h = (ViewHolder) convertView.getTag(); // Nraj3ou les éléments elli khazinnahom
         }
 
         Expert e = getItem(position);
 
-        ImageView icone = convertView.findViewById(R.id.imgIcone);
-        TextView nom = convertView.findViewById(R.id.tvNom);
-        TextView specialite = convertView.findViewById(R.id.tvSpecialite);
-        TextView tarif = convertView.findViewById(R.id.tvTarif);
-        View pastille = convertView.findViewById(R.id.viewDispo);
-
-        icone.setImageResource(e.getIconeResId());
-        nom.setText(e.getNom());
-        specialite.setText(e.getSpecialite());
-        tarif.setText(((int) e.getTarifHoraire() == e.getTarifHoraire()
+        h.icone.setImageResource(e.getIconeResId());
+        h.nom.setText(e.getNom());
+        h.specialite.setText(e.getSpecialite());
+        h.tarif.setText(((int) e.getTarifHoraire() == e.getTarifHoraire()
                 ? String.valueOf((int) e.getTarifHoraire())
                 : String.valueOf(e.getTarifHoraire())) + " DT/h");
 
-        // pastille a5ther ken valable wala rouge ken famech
-        pastille.setBackgroundResource(e.isEstDisponible()
+        h.pastille.setBackgroundResource(e.isEstDisponible()
                 ? R.drawable.dot_green : R.drawable.dot_red);
-        etat.setText(e.isEstDisponible() ? "Disponible" : "Indisponible");
-        etat.setTextColor(Color.parseColor(e.isEstDisponible() ? "#2E7D32" : "#C62828"));
+        h.etat.setText(e.isEstDisponible() ? "Disponible" : "Indisponible");
+        h.etat.setTextColor(Color.parseColor(e.isEstDisponible() ? "#2E7D32" : "#C62828"));
 
-        // condition lezm ykoun mech disponible w essoum akber men 50.
+        // fi condition mech disponible w essoum akber men 50.
         if (!e.isEstDisponible() && e.getTarifHoraire() > 50) {
             convertView.setBackgroundColor(Color.parseColor("#E0E0E0"));
-            tarif.setTextColor(Color.RED);
-            tarif.setPaintFlags(tarif.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+            h.tarif.setTextColor(Color.RED);
+            h.tarif.setPaintFlags(h.tarif.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         } else {
-            // Nraja3ou el style el asli, khater el rows yet3awdou yetsta3mlou.
+            // Nraja3ou el style el 3adi, khater el rows yet3awdou yetsta3mlou
             convertView.setBackgroundColor(Color.TRANSPARENT);
-            tarif.setTextColor(Color.parseColor("#444444"));
-            tarif.setPaintFlags(tarif.getPaintFlags() & ~Paint.STRIKE_THRU_TEXT_FLAG);
+            h.tarif.setTextColor(Color.parseColor("#444444"));
+            h.tarif.setPaintFlags(h.tarif.getPaintFlags() & ~Paint.STRIKE_THRU_TEXT_FLAG);
         }
         return convertView;
     }
-}
