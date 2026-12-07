@@ -15,7 +15,7 @@ import androidx.annotation.Nullable;
 
 import java.util.List;
 
-// المحول المخصص يرث من ArrayAdapter كما هو مطلوب
+// custom adapter yinheriti mel arrayadapter
 public class ExpertAdapter extends ArrayAdapter<Expert> {
 
     public ExpertAdapter(@NonNull Context context, @NonNull List<Expert> experts) {
@@ -25,7 +25,8 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
     @NonNull
     @Override
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
-        // إعادة استعمال الصف إن وجد
+        TextView etat = convertView.findViewById(R.id.tvEtat);
+        // y3awed yestaaml esaf kenmawjoud
         if (convertView == null) {
             convertView = LayoutInflater.from(getContext())
                     .inflate(R.layout.item_expert, parent, false);
@@ -46,17 +47,19 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
                 ? String.valueOf((int) e.getTarifHoraire())
                 : String.valueOf(e.getTarifHoraire())) + " DT/h");
 
-        // نقطة التوفر : خضراء إذا متاح وحمراء خلاف ذلك
+        // pastille a5ther ken valable wala rouge ken famech
         pastille.setBackgroundResource(e.isEstDisponible()
                 ? R.drawable.dot_green : R.drawable.dot_red);
+        etat.setText(e.isEstDisponible() ? "Disponible" : "Indisponible");
+        etat.setTextColor(Color.parseColor(e.isEstDisponible() ? "#2E7D32" : "#C62828"));
 
-        // الشرط : غير متاح و السعر أكبر تماما من 50
+        // condition lezm ykoun mech disponible w essoum akber men 50.
         if (!e.isEstDisponible() && e.getTarifHoraire() > 50) {
-            convertView.setBackgroundColor(Color.parseColor("#E0E0E0")); // رمادي فاتح
+            convertView.setBackgroundColor(Color.parseColor("#E0E0E0"));
             tarif.setTextColor(Color.RED);
-            tarif.setPaintFlags(tarif.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG); // نص مشطوب
+            tarif.setPaintFlags(tarif.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         } else {
-            // إعادة الأسلوب الافتراضي (ضروري لأن الصفوف يعاد استعمالها)
+            // Nraja3ou el style el asli, khater el rows yet3awdou yetsta3mlou.
             convertView.setBackgroundColor(Color.TRANSPARENT);
             tarif.setTextColor(Color.parseColor("#444444"));
             tarif.setPaintFlags(tarif.getPaintFlags() & ~Paint.STRIKE_THRU_TEXT_FLAG);
