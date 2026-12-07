@@ -50,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
         // n3mlo adapter mara wa7da
         adapter = new ExpertAdapter(this, expertsAffiches);
         listView.setAdapter(adapter);
-
+        tvCompteur = findViewById(R.id.tvCompteur);
 
         // nsafiw blech adapter jdid w b3d notifyDataSetChanged
         // Ki tbadel el filtre, nesta3mlou nafs el fonction.
@@ -107,10 +107,12 @@ public class MainActivity extends AppCompatActivity {
             adapter.sort((a, b) -> Double.compare(b.getTarifHoraire(), a.getTarifHoraire()));
         }
         adapter.notifyDataSetChanged();
+        // Affichage mta3 3dad el experts elli dhahroulek.
+        tvCompteur.setText(adapter.getCount() + " experts");
     }
 
     private Button btnTri;
-    private int ordreTri = 0; // 0 بدون ترتيب، 1 تصاعدي، 2 تنازلي
+    private int ordreTri = 0; // 0 = Bla tartib, 1 = Tas3oudi, 2 = Tanazoli.
     // Chargement mta3 12 experts fel mémoire.
     private void chargerExperts() {
         tousLesExperts.add(new Expert("Ahmed Ben Salah", "Plombier", 40, "+21620111001", "ahmed.plomb@sos.tn", 36.8065, 10.1815, true, R.drawable.ic_plombier));
