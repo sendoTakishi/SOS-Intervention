@@ -11,10 +11,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class DetailActivity extends AppCompatActivity {
-
-    // التوقيع في نهاية الرسالة : ضع اسمك ولقبك الكاملين هنا
-    private static final String SIGNATURE = "Prénom NOM";
-
+    private static final String SIGNATURE = "Elaa Baklouti";
+    // Fi lekher el message, ekteb esmek w la9abek el kemlin.
     private String nom, specialite, tel, email;
     private double lat, lng;
 
@@ -23,7 +21,7 @@ public class DetailActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detail);
 
-        // استرجاع المعطيات القادمة من MainActivity
+        // Nraj3ou les données elli jeyin mel MainActivity.
         Intent in = getIntent();
         nom = in.getStringExtra(MainActivity.KEY_NOM);
         specialite = in.getStringExtra(MainActivity.KEY_SPECIALITE);
@@ -51,23 +49,23 @@ public class DetailActivity extends AppCompatActivity {
         Button btnLocaliser = findViewById(R.id.btnLocaliser);
         Button btnDevis = findViewById(R.id.btnDevis);
 
-        // الاتصال : فتح تطبيق الهاتف بالرقم
+        // Contact : ne7ellou application téléphone w numéro déjà mawjoud
         btnAppeler.setOnClickListener(v -> {
             Intent i = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + tel));
             lancer(i, "Aucune application d'appel disponible");
         });
 
-        // التحديد على الخريطة بإحداثيات الخبير
+        // N7ellou Google Maps fi blasset el expert 7asb les coordonnées mte3ou
         btnLocaliser.setOnClickListener(v -> {
             Uri uri = Uri.parse("geo:" + lat + "," + lng + "?q=" + lat + "," + lng + "(" + Uri.encode(nom) + ")");
             Intent i = new Intent(Intent.ACTION_VIEW, uri);
             lancer(i, "Aucune application de cartographie disponible");
         });
 
-        // طلب عرض سعر : بريد إلكتروني مع موضوع ونص جاهزين
+        // Demande de devis : ne7ellou email fih sujet w message wajdin.
         btnDevis.setOnClickListener(v -> {
             Intent i = new Intent(Intent.ACTION_SENDTO);
-            i.setData(Uri.parse("mailto:")); // التطبيقات البريدية فقط
+            i.setData(Uri.parse("mailto:"));
             i.putExtra(Intent.EXTRA_EMAIL, new String[]{email});
             i.putExtra(Intent.EXTRA_SUBJECT, "Demande de devis - " + specialite);
             i.putExtra(Intent.EXTRA_TEXT,
@@ -78,7 +76,7 @@ public class DetailActivity extends AppCompatActivity {
         });
     }
 
-    // التحقق من وجود تطبيق مناسب قبل startActivity
+    // Nethabtou ken fama application testa9bel el demande 9bal ma nesta3mlou startActivity.
     private void lancer(Intent intent, String messageErreur) {
         if (intent.resolveActivity(getPackageManager()) != null) {
             startActivity(intent);
