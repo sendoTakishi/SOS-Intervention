@@ -78,6 +78,13 @@ public class DetailActivity extends AppCompatActivity {
                   + specialite + ".\n\nCordialement,\n" + SIGNATURE);
             lancer(i, "Aucune application de messagerie disponible");
         });
+        // Partage les données mta3 el expert via ay application (WhatsApp, Gmail, etc).
+        btnPartager.setOnClickListener(v -> {
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType("text/plain");
+            i.putExtra(Intent.EXTRA_TEXT, nom + " - " + specialite + " : " + tel);
+            lancer(Intent.createChooser(i, "Partager via"), "Aucune application de partage disponible");
+        });
     }
 
     // Nethabtou ken fama application testa9bel el demande 9bal ma nesta3mlou startActivity.
