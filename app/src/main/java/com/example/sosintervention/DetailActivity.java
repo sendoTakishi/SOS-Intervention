@@ -1,0 +1,89 @@
+package com.example.sosintervention;
+
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class DetailActivity extends AppCompatActivity {
+
+    // التوقيع في نهاية الرسالة : ضع اسمك ولقبك الكاملين هنا
+    private static final String SIGNATURE = "Prénom NOM";
+
+    private String nom, specialite, tel, email;
+    private double lat, lng;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_detail);
+
+        // استرجاع المعطيات القادمة من MainActivity
+        Intent in = getIntent();
+        nom = in.getStringExtra(MainActivity.KEY_NOM);
+        specialite = in.getStringExtra(MainActivity.KEY_SPECIALITE);
+        tel = in.getStringExtra(MainActivity.KEY_TEL);
+        email = in.getStringExtra(MainActivity.KEY_EMAIL);
+        lat = in.getDoubleExtra(MainActivity.KEY_LAT, 0);
+        lng = in.getDoubleExtra(MainActivity.KEY_LNG, 0);
+        double tarif = in.getDoubleExtra(MainActivity.KEY_TARIF, 0);
+        boolean dispo = in.getBooleanExtra(MainActivity.KEY_DISPO, false);
+        int icone = in.getIntExtra(MainActivity.KEY_ICONE, R.drawable.ic_plombier);
+        int position = in.getIntExtra(MainActivity.KEY_POSITION, 0);
+        int total = in.getIntExtra(MainActivity.KEY_TOTAL, 0);
+
+        ((ImageView) findViewById(R.id.dImg)).setImageResource(icone);
+        ((TextView) findViewById(R.id.dNom)).setText(nom);
+        ((TextView) findViewById(R.id.dSpecialite)).setText(specialite);
+        ((TextView) findViewById(R.id.dTarif)).setText("Tarif : " + tarif + " DT/h");
+        ((TextView) findViewById(R.id.dTel)).setText("Téléphone : " + tel);
+        ((TextView) findViewById(R.id.dEmail)).setText("Email : " + email);
+        ((TextView) findViewById(R.id.dGps)).setText("GPS : " + lat + ", " + lng);
+        ((TextView) findViewById(R.id.dDispo)).setText(dispo ? "Disponible" : "Indisponible");
+        ((TextView) findViewById(R.id.dRang)).setText("Intervenant n°" + position + " sur " + total);
+
+        Button btnAppeler = findViewById(R.id.btnAppeler);
+        Button btnLocaliser = findViewById(R.id.btnLocaliser);
+        Button btnDevis = findViewById(R.id.btnDevis);
+
+        // الاتصال : فتح تطبيق الهاتف بالرقم
+        btnAppeler.setOnClickListener(v -> {
+            Intent i = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + tel));
+            lancer(i, "Aucune application d'appel disponible");
+        });
+
+        // التحديد على الخريطة بإحداثيات الخبير
+        btnLocaliser.setOnClickListener(v -> {
+            Uri uri = Uri.parse("geo:" + lat + "," + lng + "?q=" + lat + "," + lng + "(" + Uri.encode(nom) + ")");
+            Intent i = new Intent(Intent.ACTION_VIEW, uri);
+            lancer(i, "Aucune application de cartographie disponible");
+        });
+
+        // طلب عرض سعر : بريد إلكتروني مع موضوع ونص جاهزين
+        btnDevis.setOnClickListener(v -> {
+            Intent i = new Intent(Intent.ACTION_SENDTO);
+            i.setData(Uri.parse("mailto:")); // التطبيقات البريدية فقط
+            i.putExtra(Intent.EXTRA_EMAIL, new String[]{email});
+            i.putExtra(Intent.EXTRA_SUBJECT, "Demande de devis - " + specialite);
+            i.putExtra(Intent.EXTRA_TEXT,
+                    "Bonjour " + nom + ",\n\n"
+                  + "Je souhaite obtenir un devis pour une intervention en tant que "
+                  + specialite + ".\n\nCordialement,\n" + SIGNATURE);
+            lancer(i, "Aucune application de messagerie disponible");
+        });
+    }
+
+    // التحقق من وجود تطبيق مناسب قبل startActivity
+    private void lancer(Intent intent, String messageErreur) {
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivity(intent);
+        } else {
+            Toast.makeText(this, messageErreur, Toast.LENGTH_LONG).show();
+        }
+    }
+}
