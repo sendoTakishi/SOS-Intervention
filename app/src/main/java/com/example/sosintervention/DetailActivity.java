@@ -1,6 +1,7 @@
 package com.example.sosintervention;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Button;
@@ -43,6 +44,9 @@ public class DetailActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.dEmail)).setText("Email : " + email);
         ((TextView) findViewById(R.id.dGps)).setText("GPS : " + lat + ", " + lng);
         ((TextView) findViewById(R.id.dDispo)).setText(dispo ? "Disponible" : "Indisponible");
+        // Vert ken disponible, rouge ken mech disponible.
+        ((TextView) findViewById(R.id.dDispo)).setTextColor(
+                Color.parseColor(dispo ? "#2E7D32" : "#C62828"));
         ((TextView) findViewById(R.id.dRang)).setText("Intervenant n°" + position + " sur " + total);
 
         Button btnAppeler = findViewById(R.id.btnAppeler);
