@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ListView;
@@ -61,6 +62,14 @@ public class MainActivity extends AppCompatActivity {
             @Override public void onTextChanged(CharSequence s, int a, int b, int c) { appliquerFiltres(); }
             @Override public void afterTextChanged(Editable s) {}
         });
+        btnTri = findViewById(R.id.btnTri);
+
+// Ki tenzel 3al bouton, yetbadel tartib mel asghar lel akber w bel3aks.
+        btnTri.setOnClickListener(v -> {
+            ordreTri = (ordreTri == 1) ? 2 : 1;
+            btnTri.setText(ordreTri == 1 ? "Tarif ↑" : "Tarif ↓");
+            appliquerFiltres();
+        });
         // Ki tenzel 3al ligne, yet7ellek écran DetailActivity b Intent direct.
         listView.setOnItemClickListener((parent, view, position, id) -> {
             Expert e = adapter.getItem(position);
@@ -92,9 +101,16 @@ public class MainActivity extends AppCompatActivity {
                 adapter.add(e);
             }
         }
+        if (ordreTri == 1) {
+            adapter.sort((a, b) -> Double.compare(a.getTarifHoraire(), b.getTarifHoraire()));
+        } else if (ordreTri == 2) {
+            adapter.sort((a, b) -> Double.compare(b.getTarifHoraire(), a.getTarifHoraire()));
+        }
         adapter.notifyDataSetChanged();
     }
 
+    private Button btnTri;
+    private int ordreTri = 0; // 0 بدون ترتيب، 1 تصاعدي، 2 تنازلي
     // Chargement mta3 12 experts fel mémoire.
     private void chargerExperts() {
         tousLesExperts.add(new Expert("Ahmed Ben Salah", "Plombier", 40, "+21620111001", "ahmed.plomb@sos.tn", 36.8065, 10.1815, true, R.drawable.ic_plombier));
