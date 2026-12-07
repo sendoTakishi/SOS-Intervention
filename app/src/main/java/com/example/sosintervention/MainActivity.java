@@ -12,17 +12,17 @@ import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity {
 
     // مفاتيح putExtra : استبدل AB بالأحرف الأولى من اسمك
-    public static final String KEY_NOM = "AB_EXPERT_NOM";
-    public static final String KEY_SPECIALITE = "AB_EXPERT_SPECIALITE";
-    public static final String KEY_TARIF = "AB_EXPERT_TARIF";
-    public static final String KEY_TEL = "AB_EXPERT_TEL";
-    public static final String KEY_EMAIL = "AB_EXPERT_EMAIL";
-    public static final String KEY_LAT = "AB_EXPERT_LAT";
-    public static final String KEY_LNG = "AB_EXPERT_LNG";
-    public static final String KEY_DISPO = "AB_EXPERT_DISPO";
-    public static final String KEY_ICONE = "AB_EXPERT_ICONE";
-    public static final String KEY_POSITION = "AB_EXPERT_POSITION";
-    public static final String KEY_TOTAL = "AB_EXPERT_TOTAL";
+    public static final String KEY_NOM = "MMA_EXPERT_NOM";
+    public static final String KEY_SPECIALITE = "MMA_EXPERT_SPECIALITE";
+    public static final String KEY_TARIF = "MMA_EXPERT_TARIF";
+    public static final String KEY_TEL = "MMA_EXPERT_TEL";
+    public static final String KEY_EMAIL = "MMA_EXPERT_EMAIL";
+    public static final String KEY_LAT = "MMA_EXPERT_LAT";
+    public static final String KEY_LNG = "MMA_EXPERT_LNG";
+    public static final String KEY_DISPO = "MMA_EXPERT_DISPO";
+    public static final String KEY_ICONE = "MMA_EXPERT_ICONE";
+    public static final String KEY_POSITION = "MMA_EXPERT_POSITION";
+    public static final String KEY_TOTAL = "MMA_EXPERT_TOTAL";
 
     private final ArrayList<Expert> tousLesExperts = new ArrayList<>();   // القائمة الكاملة
     private final ArrayList<Expert> expertsAffiches = new ArrayList<>();  // القائمة المعروضة
