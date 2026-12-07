@@ -11,11 +11,11 @@
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:textSize="14sp" android:textColor="#888888" />
         <ImageView android:id="@+id/dImg"
-            android:layout_width="96dp" android:layout_height="96dp"
-            android:layout_marginTop="12dp" />
+            android:layout_width="120dp" android:layout_height="96dp"
+            android:layout_marginTop="8dp" />
         <TextView android:id="@+id/dNom"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:textSize="22sp" android:textStyle="bold" android:layout_marginTop="8dp" />
+            android:textSize="26sp" android:textStyle="bold" android:layout_marginTop="8dp" />
         <TextView android:id="@+id/dSpecialite"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:textSize="16sp" />
