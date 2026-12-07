@@ -2,7 +2,10 @@ package com.example.sosintervention;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.widget.CheckBox;
+import android.widget.EditText;
 import android.widget.ListView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -11,7 +14,7 @@ import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
 
-    // مفاتيح putExtra : استبدل AB بالأحرف الأولى من اسمك
+    // nbadel Ab b awl 7rouf ml esm
     public static final String KEY_NOM = "MMA_EXPERT_NOM";
     public static final String KEY_SPECIALITE = "MMA_EXPERT_SPECIALITE";
     public static final String KEY_TARIF = "MMA_EXPERT_TARIF";
@@ -24,11 +27,14 @@ public class MainActivity extends AppCompatActivity {
     public static final String KEY_POSITION = "MMA_EXPERT_POSITION";
     public static final String KEY_TOTAL = "MMA_EXPERT_TOTAL";
 
-    private final ArrayList<Expert> tousLesExperts = new ArrayList<>();   // القائمة الكاملة
-    private final ArrayList<Expert> expertsAffiches = new ArrayList<>();  // القائمة المعروضة
+    private final ArrayList<Expert> tousLesExperts = new ArrayList<>();   // liste kemkla
+    private final ArrayList<Expert> expertsAffiches = new ArrayList<>();  // liste li tben
     private ExpertAdapter adapter;
 
     @Override
+    private CheckBox cbFiltre;
+    private EditText etRecherche;
+
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
@@ -37,24 +43,25 @@ public class MainActivity extends AppCompatActivity {
         expertsAffiches.addAll(tousLesExperts);
 
         ListView listView = findViewById(R.id.listExperts);
-        CheckBox cbFiltre = findViewById(R.id.cbDisponibles);
+        cbFiltre = findViewById(R.id.cbDisponibles);
+        etRecherche = findViewById(R.id.etRecherche);
 
-        // إنشاء المحول مرة واحدة فقط
+        // n3mlo adapter mara wa7da
         adapter = new ExpertAdapter(this, expertsAffiches);
         listView.setAdapter(adapter);
 
-        // التصفية دون إنشاء محول جديد : نحدث القائمة ثم notifyDataSetChanged
-        cbFiltre.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            adapter.clear();
-            for (Expert e : tousLesExperts) {
-                if (!isChecked || e.isEstDisponible()) {
-                    adapter.add(e);
-                }
-            }
-            adapter.notifyDataSetChanged();
-        });
 
-        // النقر على صف : فتح DetailActivity بنية صريحة
+        // nsafiw blech adapter jdid w b3d notifyDataSetChanged
+        // Ki tbadel el filtre, nesta3mlou nafs el fonction.
+        cbFiltre.setOnCheckedChangeListener((buttonView, isChecked) -> appliquerFiltres());
+
+// Ki tebda tekteb texte fi case mta3 recherche.
+        etRecherche.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { appliquerFiltres(); }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+        // Ki tenzel 3al ligne, yet7ellek écran DetailActivity b Intent direct.
         listView.setOnItemClickListener((parent, view, position, id) -> {
             Expert e = adapter.getItem(position);
             Intent intent = new Intent(MainActivity.this, DetailActivity.class);
@@ -67,13 +74,28 @@ public class MainActivity extends AppCompatActivity {
             intent.putExtra(KEY_LNG, e.getLongitude());
             intent.putExtra(KEY_DISPO, e.isEstDisponible());
             intent.putExtra(KEY_ICONE, e.getIconeResId());
-            intent.putExtra(KEY_POSITION, position + 1);        // الترتيب في القائمة المعروضة
-            intent.putExtra(KEY_TOTAL, adapter.getCount());     // عدد العناصر المعروضة
+            intent.putExtra(KEY_POSITION, position + 1);        // Tartib el elements fel liste elli tbanlek.
+            intent.putExtra(KEY_TOTAL, adapter.getCount());     // 9addech men élément yodhhorlek fel liste.
             startActivity(intent);
         });
     }
+    // Fonction wa7da tjama3 les conditions mta3 el filtrage lkol, bla ma na3mlou Adapter jdid.
+    private void appliquerFiltres() {
+        String texte = etRecherche.getText().toString().trim().toLowerCase();
+        boolean seulementDispo = cbFiltre.isChecked();
 
-    // تحميل 12 خبيرا في الذاكرة
+        adapter.clear();
+        for (Expert e : tousLesExperts) {
+            boolean okDispo = !seulementDispo || e.isEstDisponible();
+            boolean okNom = e.getNom().toLowerCase().contains(texte);
+            if (okDispo && okNom) {
+                adapter.add(e);
+            }
+        }
+        adapter.notifyDataSetChanged();
+    }
+
+    // Chargement mta3 12 experts fel mémoire.
     private void chargerExperts() {
         tousLesExperts.add(new Expert("Ahmed Ben Salah", "Plombier", 40, "+21620111001", "ahmed.plomb@sos.tn", 36.8065, 10.1815, true, R.drawable.ic_plombier));
         tousLesExperts.add(new Expert("Mohamed Trabelsi", "Serrurier", 60, "+21620111002", "m.trabelsi@sos.tn", 36.8190, 10.1658, false, R.drawable.ic_serrurier));
